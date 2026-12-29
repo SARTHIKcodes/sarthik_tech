@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  --bg: #0b0b0d;
+  --bg-elevated: #0d0d10;
+  --bg-card: #121216;
+  --bg-card-hover: #17171d;
+  --text: #f4f1ea;
+  --text-muted: #b8b2a6;
+  --text-subtle: #8d887e;
+  --accent: #e59a54;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --surface-tint: rgba(255, 255, 255, 0.04);
+  --surface-tint-hover: rgba(255, 255, 255, 0.09);
+  --nav-bg: rgba(18, 18, 22, 0.72);
+  --nav-bg-open: rgba(18, 18, 22, 0.92);
+  --dot-color: rgba(244, 241, 234, 0.2);
+  --vignette: rgba(8, 8, 10, 0.72);
+  --lum-1: rgba(255, 255, 255, 0.035);
+  --lum-2: rgba(180, 170, 158, 0.02);
+  --shadow-curtain: 0 -28px 80px rgba(0, 0, 0, 0.75);
+  --footer-bg: #111014;
+  --footer-glow: rgba(226, 92, 214, 0.55);
+  --footer-glow-mid: rgba(168, 62, 168, 0.22);
+  --footer-text: #f4f1ea;
+  --footer-muted: rgba(244, 241, 234, 0.76);
+  --footer-border: rgba(255, 255, 255, 0.18);
+  --footer-btn-bg: #f4f1ea;
+  --footer-btn-text: #0b0b0d;
+}
+
+html.light {
+  --bg: #f2f0e9;
+  --bg-elevated: #eceae2;
+  --bg-card: #e7e4db;
+  --bg-card-hover: #dfdcd2;
+  --text: #141416;
+  --text-muted: #45433e;
+  --text-subtle: #6e6a62;
+  --accent: #c46a1c;
+  --border: rgba(20, 20, 22, 0.12);
+  --border-strong: rgba(20, 20, 22, 0.28);
+  --surface-tint: rgba(20, 20, 22, 0.04);
+  --surface-tint-hover: rgba(20, 20, 22, 0.09);
+  --nav-bg: rgba(242, 240, 233, 0.78);
+  --nav-bg-open: rgba(242, 240, 233, 0.96);
+  --dot-color: rgba(20, 20, 22, 0.18);
+  --vignette: rgba(230, 226, 216, 0.55);
+  --lum-1: rgba(255, 255, 255, 0.5);
+  --lum-2: rgba(196, 150, 100, 0.08);
+  --shadow-curtain: 0 -24px 70px rgba(20, 20, 22, 0.12);
+  --footer-bg: #f2f0e9;
+  --footer-glow: rgba(244, 134, 232, 0.85);
+  --footer-glow-mid: rgba(248, 178, 242, 0.48);
+  --footer-text: #111113;
+  --footer-muted: rgba(17, 17, 19, 0.76);
+  --footer-border: rgba(17, 17, 19, 0.18);
+  --footer-btn-bg: #111113;
+  --footer-btn-text: #f2f0e9;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text);
+    scroll-behavior: auto; /* Handled by Lenis */
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Halftone + Grainy Gradient System */
+.halftone-dots {
+  background-image: radial-gradient(
+    circle at center,
+    var(--dot-color) 1.15px,
+    transparent 1.35px
+  );
+  background-size: 14px 14px;
+}
+
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
