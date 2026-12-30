@@ -1,14 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  ArrowRight,
-  Cpu,
-  Database,
-  Layers,
-  Palette,
-  Sparkles,
-  Webhook,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PageCurtain } from './PageCurtain';
 
 interface ProjectCard {
@@ -16,7 +7,6 @@ interface ProjectCard {
   title: string;
   description: string;
   href: string;
-  icon: LucideIcon;
   accent: string;
   palette: [string, string, string];
 }
@@ -24,63 +14,39 @@ interface ProjectCard {
 const PROJECTS: ProjectCard[] = [
   {
     id: '01',
-    title: 'RelayKit API Gateway',
+    title: 'artportfolio-sarthik',
     description:
-      'Low-latency webhook router and rate-limiting proxy built with Node.js, Express, and PostgreSQL with real-time payload inspection.',
-    href: 'https://github.com/SARTHIKcodes',
-    icon: Webhook,
+      'A React + Vite conversion of the original Sarthik art portfolio. The original visual direction, image assets, galleries, and contact links are retained, with an animation layer added.',
+    href: 'https://github.com/SARTHIKcodes/artportfolio_v2',
     accent: '#42f595',
     palette: ['#0b3b2c', '#1c8c5b', '#42f595'],
   },
   {
     id: '02',
-    title: 'Briefline AI Studio',
+    title: 'STRIDE AI - Universal Shopping',
     description:
-      'FastAPI and Python workflow using Pandas & NumPy to turn scattered meeting notes into clean, structured engineering specs.',
-    href: 'https://github.com/SARTHIKcodes',
-    icon: Cpu,
+      'STRIDE AI is a full-stack e-commerce shopping application with an Express/Prisma API, a SQLite database, and a React/Vite storefront. It includes catalog browsing, authentication, carts, wishlists, orders, an admin dashboard, product discovery, comparisons, and optional live shopping search.',
+    href: 'https://github.com/SARTHIKcodes/STRIDE-Shopping-v2',
     accent: '#4dd2ff',
     palette: ['#10254a', '#1b6d8a', '#4dd2ff'],
   },
   {
     id: '03',
-    title: 'Canvas Notes App',
+    title: 'SkillBeacon',
     description:
-      'Keyboard-first React workspace with tactile motion, spring command palettes, and distraction-free editorial typography.',
-    href: 'https://github.com/SARTHIKcodes',
-    icon: Layers,
+      'SkillBeacon is a student--company platform designed to connect students with jobs and internships based on their skills, projects, certifications, and profile information.',
+    href: 'https://github.com/SARTHIKcodes/SkillBeacon',
     accent: '#e59a54',
     palette: ['#3d2310', '#8f5522', '#e59a54'],
   },
   {
     id: '04',
-    title: 'DataPulse Pipelines',
+    title: 'Custom Valentine Website',
     description:
-      'Automated ETL and analytics scripts written in Python with NumPy and Pandas for fast feature engineering and visualization.',
+      'A cute, interactive Valentine’s Day website built with love, creativity, and a bit of playful coding.This project was originally created as a personal Valentine website and later turned into a small service after people showed interest.',
     href: 'https://github.com/SARTHIKcodes',
-    icon: Database,
     accent: '#b47cff',
     palette: ['#25123f', '#653199', '#b47cff'],
-  },
-  {
-    id: '05',
-    title: 'PromptForge Tools',
-    description:
-      'Collection of practical AI developer utilities with deterministic JSON schemas, streaming UI, and clean FastAPI endpoints.',
-    href: 'https://github.com/SARTHIKcodes',
-    icon: Sparkles,
-    accent: '#a3e635',
-    palette: ['#1b2e10', '#4d7c1f', '#a3e635'],
-  },
-  {
-    id: '06',
-    title: 'Matchday Poster Archive',
-    description:
-      'High-energy football player posters, halftone compositions, and kinetic video edits crafted in Photoshop.',
-    href: 'https://www.instagram.com/sarthik.22/',
-    icon: Palette,
-    accent: '#f472b6',
-    palette: ['#3b122a', '#96296b', '#f472b6'],
   },
 ];
 
@@ -133,7 +99,7 @@ function PixelMosaicCanvas({
             (Math.sin(x * 0.48 + frame) +
               Math.cos(y * 0.56 - frame * 0.85) +
               Math.sin((x + y) * 0.35 + frame * 0.6)) /
-              3;
+            3;
           const t = Math.max(0, Math.min(1, v * 0.5 + 0.5));
           const r =
             t < 0.5
@@ -169,16 +135,14 @@ function PixelMosaicCanvas({
       ref={canvasRef}
       aria-hidden="true"
       style={{ imageRendering: 'pixelated' }}
-      className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-500 ${
-        active ? 'opacity-90' : 'opacity-0'
-      }`}
+      className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-500 ${active ? 'opacity-90' : 'opacity-0'
+        }`}
     />
   );
 }
 
 function EthiackCard({ project }: { project: ProjectCard }) {
   const [hovered, setHovered] = useState(false);
-  const Icon = project.icon;
 
   return (
     <a
@@ -195,23 +159,12 @@ function EthiackCard({ project }: { project: ProjectCard }) {
       {/* Subtle dark legibility wash when mosaic is active */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/25 transition-opacity duration-500 ${
-          hovered ? 'opacity-100' : 'opacity-0'
-        }`}
+        className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/25 transition-opacity duration-500 ${hovered ? 'opacity-100' : 'opacity-0'
+          }`}
       />
 
-      {/* Top row: Icon box + Arrow square */}
-      <div className="relative z-10 flex items-start justify-between">
-        <div
-          style={{
-            borderColor: hovered ? project.accent : 'var(--border)',
-            color: hovered ? project.accent : 'var(--text-muted)',
-          }}
-          className="flex h-11 w-11 items-center justify-center rounded-xl border bg-black/15 backdrop-blur-sm transition-colors duration-300"
-        >
-          <Icon className="h-5 w-5" />
-        </div>
-
+      {/* Top row: Arrow square */}
+      <div className="relative z-10 flex items-start justify-end">
         <div
           style={{
             backgroundColor: hovered ? project.accent : 'transparent',
@@ -227,21 +180,19 @@ function EthiackCard({ project }: { project: ProjectCard }) {
       {/* Bottom row: Title slides up on hover to reveal description */}
       <div className="relative z-10 mt-12">
         <h3
-          className={`font-serif text-3xl leading-tight tracking-tight transition-all duration-300 ${
-            hovered
-              ? '-translate-y-1 text-white'
-              : 'translate-y-0 text-[var(--text)]'
-          }`}
+          className={`font-serif text-3xl leading-tight tracking-tight transition-all duration-300 ${hovered
+            ? '-translate-y-1 text-white'
+            : 'translate-y-0 text-[var(--text)]'
+            }`}
         >
           {project.title}
         </h3>
 
         <div
-          className={`grid transition-all duration-300 ease-out ${
-            hovered
-              ? 'mt-2.5 grid-rows-[1fr] opacity-100'
-              : 'mt-0 grid-rows-[0fr] opacity-0'
-          }`}
+          className={`grid transition-all duration-300 ease-out ${hovered
+            ? 'mt-2.5 grid-rows-[1fr] opacity-100'
+            : 'mt-0 grid-rows-[0fr] opacity-0'
+            }`}
         >
           <p className="overflow-hidden font-sans text-xs leading-relaxed text-white/85">
             {project.description}

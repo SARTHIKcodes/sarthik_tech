@@ -65,8 +65,9 @@ export function BackgroundRevealFooter({
         zIndex: 50,
         backgroundColor: 'var(--footer-bg)',
         color: 'var(--footer-text)',
+        boxShadow: 'var(--shadow-curtain)',
       }}
-      className="relative overflow-hidden border-t border-[var(--border)] px-6 pb-8 pt-20 transition-colors duration-500 md:px-10 md:pt-24 lg:px-14"
+      className="relative overflow-hidden rounded-t-[32px] border-t border-[var(--border)] px-6 pb-8 pt-20 transition-colors duration-500 md:px-10 md:pt-24 lg:px-14"
     >
       {/* Signature rising pink/magenta bottom gradient glow */}
       <div

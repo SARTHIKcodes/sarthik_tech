@@ -10,12 +10,24 @@ import { AboutSection } from './components/AboutSection';
 import { SkillsSection } from './components/SkillsSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { BackgroundRevealFooter } from './components/BackgroundRevealFooter';
+import { PageTransition, type TransitionRequest } from './components/PageTransition';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const SECTION_META: Record<string, { label: string; meta: string }> = {
+  '#hero': { label: 'Home', meta: '01 / Intro' },
+  '#about': { label: 'About Me', meta: '02 / About' },
+  '#skills': { label: 'Skills & Stack', meta: '03 / Skills' },
+  '#projects': { label: 'Projects', meta: '04 / Projects' },
+  '#contact': { label: 'Contact', meta: '05 / Contact' },
+};
 
 export function App() {
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [preloaderKey, setPreloaderKey] = useState(0);
+  const [transitionRequest, setTransitionRequest] =
+    useState<TransitionRequest | null>(null);
+  const transitionIdRef = useRef(0);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     const saved = localStorage.getItem('sarthik-theme');
     return saved === 'light' ? 'light' : 'dark';
@@ -58,12 +70,32 @@ export function App() {
   }, []);
 
   const handleNavigate = useCallback((target: string) => {
+    const info = SECTION_META[target] ?? {
+      label: target.replace('#', ''),
+      meta: 'Section',
+    };
+    transitionIdRef.current += 1;
+    setTransitionRequest({
+      id: transitionIdRef.current,
+      target,
+      label: info.label,
+      meta: info.meta,
+    });
+  }, []);
+
+  const handleTransitionMidpoint = useCallback((target: string) => {
+    const offset = target === '#hero' ? 0 : -20;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -20 });
+      lenisRef.current.scrollTo(target, { immediate: true, offset });
     } else {
       const el = document.querySelector(target);
-      el?.scrollIntoView({ behavior: 'smooth' });
+      el?.scrollIntoView({ behavior: 'auto' });
     }
+    ScrollTrigger.refresh();
+  }, []);
+
+  const handleTransitionComplete = useCallback(() => {
+    setTransitionRequest(null);
   }, []);
 
   const handleReplayIntro = useCallback(() => {
@@ -84,6 +116,12 @@ export function App() {
           onComplete={() => setPreloaderDone(true)}
         />
       )}
+
+      <PageTransition
+        request={transitionRequest}
+        onMidpoint={handleTransitionMidpoint}
+        onComplete={handleTransitionComplete}
+      />
 
       <HalftoneGrainBackground />
 

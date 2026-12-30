@@ -25,7 +25,7 @@ export function Hero({ ready, onNavigate }: HeroProps) {
           className="font-serif text-[clamp(2.9rem,7.4vw,6.25rem)] leading-[0.98] tracking-[-0.02em] text-[var(--text)]"
         >
           Turning messy ideas into{' '}
-          <span className="italic text-[var(--accent)]">clean, shipped</span>{' '}
+          <span className="text-[var(--accent)]">clean, shipped</span>{' '}
           projects.
         </motion.h1>
 

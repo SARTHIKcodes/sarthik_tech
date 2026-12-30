@@ -1,11 +1,10 @@
 import { PageCurtain } from './PageCurtain';
-import { AboutAbstractObject } from './AboutAbstractObject';
+import { AboutGradient } from './AboutGradient';
 
 export function AboutSection() {
   return (
     <PageCurtain id="about" zIndex={20} className="px-6 py-28 md:px-12 lg:px-20">
-      {/* Abstract kinetic 3D object in the background (no photos) */}
-      <AboutAbstractObject />
+      <AboutGradient />
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="choreo-text flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-6">
