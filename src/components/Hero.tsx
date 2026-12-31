@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowDownRight } from 'lucide-react';
-import { BackgroundLaptop } from './BackgroundLaptop';
+import heroBg from '../assets/hero-bg.jpg';
 
 interface HeroProps {
   ready: boolean;
@@ -13,8 +13,22 @@ export function Hero({ ready, onNavigate }: HeroProps) {
       id="hero"
       className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 py-24 md:px-12 lg:px-20"
     >
-      {/* Background Laptop Object */}
-      <BackgroundLaptop />
+      {/* Background Image Layer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <img
+          src={heroBg}
+          alt=""
+          className="h-full w-full scale-[1.03] object-cover object-center transition-opacity duration-500"
+          style={{ opacity: 'var(--hero-bg-opacity)' }}
+        />
+        <div
+          className="absolute inset-0 transition-opacity duration-500"
+          style={{ background: 'var(--hero-bg-fade)' }}
+        />
+      </div>
 
       {/* Main Editorial Hero Content */}
       <div className="relative z-10 max-w-4xl">

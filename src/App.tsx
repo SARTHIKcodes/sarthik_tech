@@ -3,7 +3,6 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Preloader } from './components/Preloader';
-import { HalftoneGrainBackground } from './components/HalftoneGrainBackground';
 import { MorphingNav } from './components/MorphingNav';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
@@ -122,8 +121,6 @@ export function App() {
         onMidpoint={handleTransitionMidpoint}
         onComplete={handleTransitionComplete}
       />
-
-      <HalftoneGrainBackground />
 
       <MorphingNav
         theme={theme}

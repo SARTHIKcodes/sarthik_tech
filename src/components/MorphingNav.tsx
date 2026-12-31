@@ -56,14 +56,20 @@ export function MorphingNav({
           opacity: { duration: 0.45 },
         }}
         style={{
-          borderRadius: isOpen ? 26 : 9999,
+          borderRadius: isOpen ? 20 : 14,
           backgroundColor: isOpen ? 'var(--nav-bg-open)' : 'var(--nav-bg)',
-          borderColor: scrolled || isOpen ? 'var(--border-strong)' : 'var(--border)',
+          borderColor:
+            scrolled || isOpen
+              ? 'var(--nav-glass-border-strong)'
+              : 'var(--nav-glass-border)',
+          boxShadow: isOpen
+            ? 'var(--nav-glass-highlight), 0 24px 64px rgba(0,0,0,0.38)'
+            : 'var(--nav-glass-highlight), 0 12px 36px rgba(0,0,0,0.22)',
         }}
-        className={`pointer-events-auto relative overflow-hidden border backdrop-blur-xl transition-shadow duration-300 ${
+        className={`pointer-events-auto relative overflow-hidden border backdrop-blur-2xl backdrop-saturate-150 transition-shadow duration-300 ${
           isOpen
-            ? 'w-[min(92vw,440px)] shadow-[0_24px_70px_rgba(0,0,0,0.4)]'
-            : 'w-[min(92vw,300px)] shadow-[0_10px_36px_rgba(0,0,0,0.22)]'
+            ? 'w-[min(92vw,440px)]'
+            : 'w-[min(92vw,320px)]'
         }`}
       >
         {/* Top Bar */}
@@ -94,7 +100,7 @@ export function MorphingNav({
                 theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
               }
               title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-tint)] text-[var(--text)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-tint-hover)] focus:outline-none"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--nav-glass-border)] bg-[var(--surface-tint)] text-[var(--text)] transition-colors hover:border-[var(--nav-glass-border-strong)] hover:bg-[var(--surface-tint-hover)] focus:outline-none"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {theme === 'dark' ? (
@@ -127,7 +133,7 @@ export function MorphingNav({
               onClick={() => setIsOpen((prev) => !prev)}
               aria-expanded={isOpen}
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-tint)] text-[var(--text)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-tint-hover)] focus:outline-none"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--nav-glass-border)] bg-[var(--surface-tint)] text-[var(--text)] transition-colors hover:border-[var(--nav-glass-border-strong)] hover:bg-[var(--surface-tint-hover)] focus:outline-none"
             >
               <span className="relative flex h-3.5 w-3.5 items-center justify-center">
                 <motion.span
@@ -185,7 +191,7 @@ export function MorphingNav({
                         onMouseEnter={() => setHoveredHref(item.href)}
                         onMouseLeave={() => setHoveredHref(null)}
                         onClick={() => handleLinkClick(item.href)}
-                        className="relative flex w-full items-center justify-between rounded-2xl px-3.5 py-2.5 text-left transition-colors focus:outline-none"
+                        className="relative flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left transition-colors focus:outline-none"
                       >
                         {hoveredHref === item.href && (
                           <motion.span
@@ -195,7 +201,7 @@ export function MorphingNav({
                               stiffness: 420,
                               damping: 28,
                             }}
-                            className="absolute inset-0 rounded-2xl bg-[var(--surface-tint-hover)]"
+                            className="absolute inset-0 rounded-xl bg-[var(--surface-tint-hover)]"
                           />
                         )}
                         <span className="relative flex items-baseline gap-3">
@@ -220,7 +226,7 @@ export function MorphingNav({
                       setIsOpen(false);
                       onReplayIntro();
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-2.5 py-1 text-[11px] text-[var(--text)] transition-colors hover:border-[var(--border-strong)]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--nav-glass-border)] px-2.5 py-1 text-[11px] text-[var(--text)] transition-colors hover:border-[var(--nav-glass-border-strong)]"
                   >
                     <RotateCcw className="h-3 w-3" />
                     Replay Intro
