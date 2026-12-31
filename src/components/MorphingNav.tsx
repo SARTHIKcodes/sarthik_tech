@@ -80,7 +80,7 @@ export function MorphingNav({
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
             </span>
-            <span className="font-serif text-lg tracking-[0.08em] text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
+            <span className="font-grotesk text-lg font-bold tracking-[0.08em] text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
               SARTHIK
             </span>
           </button>

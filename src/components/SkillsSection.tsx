@@ -266,7 +266,7 @@ export function SkillsSection() {
             <p className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--text-subtle)]">
               Stack
             </p>
-            <h2 className="mt-2 font-serif text-[clamp(2.4rem,5vw,4rem)] leading-none tracking-tight text-[var(--text)]">
+            <h2 className="mt-2 font-display text-[clamp(2.5rem,5.2vw,4.2rem)] leading-none tracking-[0.02em] text-[var(--text)]">
               What I build with.
             </h2>
           </div>
@@ -289,7 +289,7 @@ export function SkillsSection() {
             >
               {/* Column 1: Fixed-width Category Name (~40px) */}
               <div className="flex flex-col justify-start">
-                <h3 className="font-serif text-[32px] leading-[1.05] tracking-tight text-[var(--text)] md:text-[40px]">
+                <h3 className="font-editorial text-[28px] font-semibold leading-[1.1] tracking-tight text-[var(--text)] md:text-[36px]">
                   {group.category}
                 </h3>
                 {group.isFocus && (
@@ -325,7 +325,7 @@ export function SkillsSection() {
                           {skill.logo}
                         </span>
                         <span
-                          className={`font-serif text-[24px] leading-none tracking-tight transition-colors duration-200 md:text-[28px] ${
+                          className={`font-editorial text-[22px] font-medium leading-none tracking-tight transition-colors duration-200 md:text-[26px] ${
                             isActive
                               ? 'text-[var(--accent)]'
                               : 'text-[var(--text)]'

@@ -22,7 +22,7 @@ export function Hero({ ready, onNavigate }: HeroProps) {
           initial={{ opacity: 0, y: 28 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif text-[clamp(2.9rem,7.4vw,6.25rem)] leading-[0.98] tracking-[-0.02em] text-[var(--text)]"
+          className="font-editorial text-[clamp(2.9rem,7.4vw,6.25rem)] font-bold leading-[1.02] tracking-[-0.03em] text-[var(--text)]"
         >
           Turning messy ideas into{' '}
           <span className="text-[var(--accent)]">clean, shipped</span>{' '}

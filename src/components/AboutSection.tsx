@@ -1,11 +1,8 @@
 import { PageCurtain } from './PageCurtain';
-import { AboutGradient } from './AboutGradient';
 
 export function AboutSection() {
   return (
     <PageCurtain id="about" zIndex={20} className="px-6 py-28 md:px-12 lg:px-20">
-      <AboutGradient />
-
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="choreo-text flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-6">
           <span className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--accent)]">
@@ -17,7 +14,7 @@ export function AboutSection() {
         </div>
 
         <div className="mt-14 max-w-3xl">
-          <h2 className="choreo-text font-serif text-[clamp(2.9rem,6vw,5.25rem)] leading-[0.96] tracking-tight text-[var(--text)]">
+          <h2 className="choreo-text font-display text-[clamp(3rem,6.5vw,5.5rem)] leading-[0.96] tracking-[0.02em] text-[var(--text)]">
             WHO I AM?
           </h2>
 

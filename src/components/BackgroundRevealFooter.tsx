@@ -90,7 +90,7 @@ export function BackgroundRevealFooter({
             >
               Your move
             </p>
-            <h2 className="mt-2 font-serif text-[clamp(2.5rem,5vw,4.35rem)] leading-[1.02] tracking-[-0.02em]">
+            <h2 className="mt-2 font-editorial text-[clamp(2.5rem,5vw,4.35rem)] font-bold leading-[1.02] tracking-[-0.025em]">
               Let&apos;s talk about
               <br />
               your project
@@ -139,7 +139,7 @@ export function BackgroundRevealFooter({
           ref={wordmarkRef}
           className="mt-14 overflow-hidden py-2 will-change-transform md:mt-20"
         >
-          <p className="select-none text-center font-sans text-[clamp(4.4rem,21vw,22rem)] font-bold leading-[0.82] tracking-[-0.06em]">
+          <p className="select-none text-center font-grotesk text-[clamp(4.4rem,21vw,22rem)] font-bold leading-[0.82] tracking-[-0.06em]">
             SARTHIK
           </p>
         </div>

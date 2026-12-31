@@ -87,7 +87,7 @@ export function PageTransition({
               <p className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--accent)]">
                 Navigating to
               </p>
-              <h2 className="mt-2 font-serif text-[clamp(2.6rem,6vw,5rem)] leading-none tracking-tight text-[var(--text)]">
+              <h2 className="mt-2 font-display text-[clamp(2.8rem,6.5vw,5.25rem)] leading-none tracking-[0.02em] text-[var(--text)]">
                 {request.label}
               </h2>
             </div>

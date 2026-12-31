@@ -180,7 +180,7 @@ function EthiackCard({ project }: { project: ProjectCard }) {
       {/* Bottom row: Title slides up on hover to reveal description */}
       <div className="relative z-10 mt-12">
         <h3
-          className={`font-serif text-3xl leading-tight tracking-tight transition-all duration-300 ${hovered
+          className={`font-editorial text-2xl font-semibold leading-tight tracking-tight transition-all duration-300 ${hovered
             ? '-translate-y-1 text-white'
             : 'translate-y-0 text-[var(--text)]'
             }`}
@@ -212,7 +212,7 @@ export function ProjectsSection() {
             <p className="text-xs font-medium uppercase tracking-[0.24em] text-[var(--accent)]">
               Selected Projects
             </p>
-            <h2 className="mt-2 font-serif text-[clamp(2.4rem,5vw,4.2rem)] leading-none tracking-tight text-[var(--text)]">
+            <h2 className="mt-2 font-display text-[clamp(2.5rem,5.2vw,4.4rem)] leading-none tracking-[0.02em] text-[var(--text)]">
               Shipped builds &amp; experiments.
             </h2>
           </div>
